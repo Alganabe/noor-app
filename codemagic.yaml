@@ -8,7 +8,11 @@ workflows:
     scripts:
       - name: Create Flutter project files
         script: |
-          flutter create --project-name noor_app --org com.noor.app .
+          cp lib/main.dart /tmp/main.dart
+          cp pubspec.yaml /tmp/pubspec.yaml
+          flutter create --overwrite --project-name noor_app --org com.noor.app .
+          cp /tmp/main.dart lib/main.dart
+          cp /tmp/pubspec.yaml pubspec.yaml
       - name: Get packages
         script: flutter pub get
       - name: Build APK
